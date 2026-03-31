@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# cc-learn
 
-## Getting Started
+> Interactive technical documentation for Claude Code CLI — built from source analysis of `@anthropic-ai/claude-code` v2.1.88.
 
-First, run the development server:
+[![site](https://img.shields.io/badge/site-cc.clawlabz.xyz-blue)](https://cc.clawlabz.xyz)
+[![source](https://img.shields.io/badge/source-clawlabz%2Fcc--src-green)](https://github.com/clawlabz/cc-src)
+
+**Live site:** [cc.clawlabz.xyz](https://cc.clawlabz.xyz)
+
+## What's Inside
+
+A fully static, multi-language (EN/ZH) documentation site covering Claude Code CLI internals:
+
+| Page | Content |
+|------|---------|
+| Architecture | 4-layer system design, bootstrap flow, key files |
+| Tools | All 39 built-in tools with descriptions |
+| Commands | 101 slash commands, searchable |
+| Services | 36 services — API, MCP, OAuth, LSP, analytics |
+| Security | 3-layer permission model, bash validation, sandbox modes |
+| Multi-Agent | Coordinator pattern, concurrency, skills system |
+
+## Tech Stack
+
+- **Next.js 16** — static export (`output: 'export'`)
+- **next-intl v4** — EN/ZH i18n with `[locale]` route segments
+- **Tailwind CSS v4** — "Terminal Decoded" dark theme
+- **Framer Motion** — page animations
+- **Cloudflare Pages** — hosting
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # localhost:3000
+npm run build    # generates out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Related
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- [clawlabz/cc-src](https://github.com/clawlabz/cc-src) — Restored TypeScript source (the data behind this site)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*For educational use only. Not affiliated with Anthropic.*
