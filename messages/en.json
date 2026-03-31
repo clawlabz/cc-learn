@@ -1,0 +1,482 @@
+{
+  "nav": {
+    "logo": "Claude Code",
+    "decoded": "DECODED",
+    "architecture": "Architecture",
+    "tools": "Tools",
+    "commands": "Commands",
+    "services": "Services",
+    "security": "Security",
+    "multiAgent": "Multi-Agent",
+    "github": "GitHub"
+  },
+  "lang": {
+    "en": "English",
+    "zh": "中文"
+  },
+  "hero": {
+    "mainTitle": "The Source Decoded",
+    "subtitle": "A comprehensive technical deep-dive into the architecture, tools, and internals of @anthropic-ai/claude-code v2.1.88 — reconstructed from public source maps.",
+    "cta1": "Explore Architecture",
+    "cta2": "View Tools Reference"
+  },
+  "stats": {
+    "files": "TypeScript Files",
+    "tools": "Tools",
+    "commands": "Commands",
+    "lines": "Lines of Code",
+    "services": "Service Modules",
+    "skills": "Built-in Skills"
+  },
+  "features": {
+    "toolSystem": {
+      "title": "Tool System",
+      "description": "39 specialized tools from BashTool to AgentTool, each with its own permission model"
+    },
+    "security": {
+      "title": "Security Model",
+      "description": "Three-layer permission system: tool-level rules, file-level isolation, sandbox mode"
+    },
+    "multiAgent": {
+      "title": "Multi-Agent",
+      "description": "Coordinator mode enabling Agent swarms, team management, and message passing"
+    },
+    "mcp": {
+      "title": "MCP Protocol",
+      "description": "Full Model Context Protocol support across Stdio, SSE, HTTP, and WebSocket transports"
+    },
+    "bridge": {
+      "title": "IDE Bridge",
+      "description": "Bidirectional communication bridge for VS Code and JetBrains extensions"
+    },
+    "performance": {
+      "title": "Performance",
+      "description": "Parallel Keychain prefetch, feature-flag dead code elimination, lazy loading"
+    }
+  },
+  "architecture": {
+    "title": "Architecture",
+    "subtitle": "System Design & Core Internals",
+    "layers": {
+      "title": "4-Layer Architecture",
+      "entry": "Entry Layer",
+      "entryDesc": "CLI parsing, bootstrap, env initialization",
+      "query": "Query Engine",
+      "queryDesc": "LLM orchestration, streaming, tool loop",
+      "tool": "Tool & Service Layer",
+      "toolDesc": "39 tools + 36 service modules",
+      "ui": "UI Layer",
+      "uiDesc": "React/Ink terminal UI, 111 components"
+    },
+    "bootstrap": {
+      "title": "Bootstrap Flow",
+      "step1": "main.tsx entry",
+      "step2": "Parallel: MDM prefetch + Keychain prefetch",
+      "step3": "Parse CLI args (Commander.js)",
+      "step4": "Load config, OAuth, policy limits",
+      "step5": "Initialize MCP connections",
+      "step6": "Launch React/Ink UI + QueryEngine"
+    },
+    "keyFiles": {
+      "title": "Key Files by Size",
+      "main": "CLI entry + React bootstrap",
+      "query": "Query pipeline",
+      "engine": "LLM orchestration",
+      "tool": "Tool framework base",
+      "commands": "Command registry"
+    }
+  },
+  "tools": {
+    "title": "Tools Reference",
+    "subtitle": "39 Specialized Tools",
+    "fileOps": "File Operations",
+    "shell": "Shell & Execution",
+    "search": "Search & Discovery",
+    "web": "Web & External",
+    "mcp": "MCP & LSP",
+    "agent": "Agent & Workflow",
+    "tools": {
+      "fileRead": {
+        "title": "FileReadTool",
+        "desc": "Read files, images, PDFs, Jupyter notebooks"
+      },
+      "fileWrite": {
+        "title": "FileWriteTool",
+        "desc": "Create or overwrite files"
+      },
+      "fileEdit": {
+        "title": "FileEditTool",
+        "desc": "In-place string replacement editing"
+      },
+      "glob": {
+        "title": "GlobTool",
+        "desc": "Pattern-based file matching"
+      },
+      "notebookEdit": {
+        "title": "NotebookEditTool",
+        "desc": "Edit Jupyter notebook cells"
+      },
+      "bash": {
+        "title": "BashTool",
+        "desc": "Execute bash commands with AST-based security analysis"
+      },
+      "powerShell": {
+        "title": "PowerShellTool",
+        "desc": "Windows PowerShell execution"
+      },
+      "repl": {
+        "title": "REPLTool",
+        "desc": "Interactive REPL sessions"
+      },
+      "sleep": {
+        "title": "SleepTool",
+        "desc": "Controlled delays"
+      },
+      "grep": {
+        "title": "GrepTool",
+        "desc": "Ripgrep-powered content search"
+      },
+      "webSearch": {
+        "title": "WebSearchTool",
+        "desc": "Web search integration"
+      },
+      "webFetch": {
+        "title": "WebFetchTool",
+        "desc": "Fetch and parse web content"
+      },
+      "toolSearch": {
+        "title": "ToolSearchTool",
+        "desc": "Deferred tool schema lookup"
+      },
+      "mcp": {
+        "title": "MCPTool",
+        "desc": "Call MCP server tools"
+      },
+      "mcpAuth": {
+        "title": "McpAuthTool",
+        "desc": "MCP OAuth authentication"
+      },
+      "listMcp": {
+        "title": "ListMcpResourcesTool",
+        "desc": "List MCP resources"
+      },
+      "readMcp": {
+        "title": "ReadMcpResourceTool",
+        "desc": "Read MCP resource content"
+      },
+      "lsp": {
+        "title": "LSPTool",
+        "desc": "Language Server Protocol integration"
+      },
+      "agent": {
+        "title": "AgentTool",
+        "desc": "Spawn sub-agents"
+      },
+      "sendMessage": {
+        "title": "SendMessageTool",
+        "desc": "Direct agent-to-agent messaging"
+      },
+      "teamCreate": {
+        "title": "TeamCreateTool",
+        "desc": "Create agent teams"
+      },
+      "teamDelete": {
+        "title": "TeamDeleteTool",
+        "desc": "Delete agent teams"
+      },
+      "taskCreate": {
+        "title": "TaskCreateTool",
+        "desc": "Create tasks in task lifecycle"
+      },
+      "taskUpdate": {
+        "title": "TaskUpdateTool",
+        "desc": "Update task status"
+      },
+      "taskGet": {
+        "title": "TaskGetTool",
+        "desc": "Retrieve task details"
+      },
+      "taskList": {
+        "title": "TaskListTool",
+        "desc": "List all tasks"
+      },
+      "taskOutput": {
+        "title": "TaskOutputTool",
+        "desc": "Get task output"
+      },
+      "taskStop": {
+        "title": "TaskStopTool",
+        "desc": "Stop task execution"
+      },
+      "planMode": {
+        "title": "EnterPlanModeTool",
+        "desc": "Enter AI planning mode"
+      },
+      "exitPlanMode": {
+        "title": "ExitPlanModeTool",
+        "desc": "Exit AI planning mode"
+      },
+      "worktree": {
+        "title": "EnterWorktreeTool",
+        "desc": "Enter git worktree isolation"
+      },
+      "exitWorktree": {
+        "title": "ExitWorktreeTool",
+        "desc": "Exit git worktree"
+      },
+      "remoteTrigger": {
+        "title": "RemoteTriggerTool",
+        "desc": "Scheduling and remote triggers"
+      },
+      "cron": {
+        "title": "ScheduleCronTool",
+        "desc": "Schedule cron jobs"
+      },
+      "skill": {
+        "title": "SkillTool",
+        "desc": "Execute skills"
+      },
+      "syntheticOutput": {
+        "title": "SyntheticOutputTool",
+        "desc": "Generate structured output"
+      },
+      "askQuestion": {
+        "title": "AskUserQuestionTool",
+        "desc": "Interactive user prompts"
+      },
+      "brief": {
+        "title": "BriefTool",
+        "desc": "Generate brief summaries"
+      },
+      "todo": {
+        "title": "TodoWriteTool",
+        "desc": "Manage todo lists"
+      },
+      "config": {
+        "title": "ConfigTool",
+        "desc": "Runtime configuration"
+      }
+    }
+  },
+  "commands": {
+    "title": "Commands Reference",
+    "subtitle": "101 CLI Commands",
+    "categories": {
+      "git": "Git & Code Review",
+      "config": "Configuration",
+      "auth": "Authentication",
+      "diagnostics": "Diagnostics",
+      "agent": "Agent & Tasks",
+      "mcp": "MCP & Skills",
+      "ide": "IDE & Interface",
+      "utils": "Utilities"
+    },
+    "commands": {
+      "commit": "Create a git commit",
+      "review": "Code review",
+      "branch": "Manage branches",
+      "diff": "Show differences",
+      "autofixPr": "Auto-fix pull request",
+      "commitPushPr": "Commit, push, and create PR",
+      "prComments": "View PR comments",
+      "installGithub": "Install GitHub app",
+      "bughunter": "Find bugs in code",
+      "config": "Configure settings",
+      "env": "Manage environment",
+      "model": "Select model",
+      "outputStyle": "Set output style",
+      "theme": "Change theme",
+      "color": "Configure colors",
+      "keybindings": "Set keybindings",
+      "permissions": "Manage permissions",
+      "privacy": "Privacy settings",
+      "login": "Login to Claude",
+      "logout": "Logout",
+      "oauthRefresh": "Refresh OAuth token",
+      "installSlack": "Install Slack app",
+      "install": "Install plugin",
+      "doctor": "Run diagnostics",
+      "debugTool": "Debug tool calls",
+      "heapdump": "Generate heap dump",
+      "perfIssue": "Analyze performance",
+      "stats": "Show statistics",
+      "cost": "Show API costs",
+      "usage": "Show usage",
+      "extraUsage": "Show extra usage",
+      "agents": "List agents",
+      "tasks": "Manage tasks",
+      "fork": "Fork agent",
+      "resume": "Resume session",
+      "session": "Manage session",
+      "summary": "Session summary",
+      "backfill": "Backfill sessions",
+      "mcp": "MCP management",
+      "skills": "List skills",
+      "plugin": "Plugin management",
+      "reloadPlugins": "Reload plugins",
+      "hooks": "Manage hooks",
+      "advisor": "Get advice",
+      "ide": "IDE configuration",
+      "bridge": "IDE bridge",
+      "desktop": "Desktop app",
+      "mobile": "Mobile interface",
+      "voice": "Voice input",
+      "vim": "Vim mode",
+      "statusline": "Status line",
+      "terminalSetup": "Terminal setup",
+      "compact": "Compact context",
+      "plan": "Plan mode",
+      "memory": "Memory management",
+      "context": "Context info",
+      "clear": "Clear screen",
+      "copy": "Copy to clipboard",
+      "export": "Export session",
+      "files": "List files",
+      "help": "Show help",
+      "version": "Show version",
+      "upgrade": "Upgrade CLI",
+      "fast": "Fast mode",
+      "feedback": "Send feedback",
+      "issue": "Report issue",
+      "status": "Check status",
+      "share": "Share session",
+      "rename": "Rename item",
+      "rewind": "Rewind history",
+      "tag": "Tag items",
+      "teleport": "Teleport context",
+      "releaseNotes": "Release notes",
+      "sandboxToggle": "Toggle sandbox",
+      "mockLimits": "Mock limits",
+      "resetLimits": "Reset limits",
+      "rateLimitOptions": "Rate limit options",
+      "onboarding": "Onboarding",
+      "init": "Initialize",
+      "goodClaude": "Good Claude mode",
+      "stickers": "Stickers",
+      "btw": "By the way",
+      "effort": "Effort tracking",
+      "ctxViz": "Context visualizer",
+      "antTrace": "Ant trace",
+      "chrome": "Chrome integration",
+      "securityReview": "Security review",
+      "ultraplan": "Ultra plan",
+      "thinkback": "Thinkback",
+      "thinkbackPlay": "Play thinkback",
+      "insights": "Get insights",
+      "passes": "Analysis passes",
+      "addDir": "Add directory",
+      "remoteEnv": "Remote environment",
+      "remoteSetup": "Remote setup",
+      "breakCache": "Break cache",
+      "exit": "Exit"
+    }
+  },
+  "services": {
+    "title": "Services",
+    "subtitle": "36 Service Modules",
+    "api": {
+      "title": "API Service",
+      "path": "services/api/",
+      "desc": "Anthropic Files API integration",
+      "items": ["bootstrap.ts: Parallel prefetch", "filesApi.ts: Files API", "referral.ts: Referral system"]
+    },
+    "mcp": {
+      "title": "MCP Service",
+      "path": "services/mcp/",
+      "desc": "Model Context Protocol with multiple transports",
+      "items": ["Transport: Stdio, SSE, HTTP, WebSocket, In-Process", "Config scopes: local, user, project, enterprise", "OAuth per-server, XAA auth, resource management"]
+    },
+    "analytics": {
+      "title": "Analytics Service",
+      "path": "services/analytics/",
+      "desc": "GrowthBook A/B testing and telemetry",
+      "items": ["GrowthBook integration", "Event tracking", "Privacy-aware data collection"]
+    },
+    "oauth": {
+      "title": "OAuth Service",
+      "path": "services/oauth/",
+      "desc": "OAuth 2.0 and token management",
+      "items": ["OAuth 2.0 flow", "JWT token management", "macOS Keychain integration", "API key authentication"]
+    },
+    "lsp": {
+      "title": "LSP Service",
+      "path": "services/lsp/",
+      "desc": "Language Server Protocol manager",
+      "items": ["Language Server Protocol", "Diagnostics tracking", "File update notifications"]
+    },
+    "compact": {
+      "title": "Compact Service",
+      "path": "services/compact/",
+      "desc": "Context compression and summarization",
+      "items": ["Context window compression", "Message summarization", "Reactive compact triggers"]
+    }
+  },
+  "security": {
+    "title": "Security Model",
+    "subtitle": "Three-Layer Permission Architecture",
+    "layer1": {
+      "title": "Layer 1: Tool-Level Rules Engine",
+      "desc": "BashTool with AST-based command analysis",
+      "items": ["4 rule types: Always Allow, Always Deny, Always Ask, Default", "Wildcard pattern matching: Bash(git add:*)", "AST-based: classifies read vs write vs destructive", "~500KB of permission logic"]
+    },
+    "layer2": {
+      "title": "Layer 2: File-Level Isolation",
+      "desc": "Working directory and path controls",
+      "items": ["Working directory boundaries", "Additional directories via config", "Path validation and traversal prevention"]
+    },
+    "layer3": {
+      "title": "Layer 3: Sandbox Mode",
+      "desc": "Process and network isolation",
+      "items": ["Scratchpad isolation", "Network restriction options", "macOS sandbox profiles"]
+    },
+    "bashFiles": {
+      "title": "Bash Security Files",
+      "files": {
+        "bashTool": "Core execution (160KB)",
+        "bashSecurity": "Security validation (102KB)",
+        "bashPermissions": "Permission rules (98KB)",
+        "readOnlyValidation": "Read-only mode (68KB)",
+        "sedValidation": "Sed editor validation (21KB)",
+        "pathValidation": "Path traversal prevention (43KB)"
+      }
+    },
+    "modes": {
+      "title": "Permission Modes",
+      "default": "default - Interactive user prompts",
+      "bypass": "bypass - Auto-allow (trusted mode)",
+      "sandbox": "sandbox - Sandbox isolation",
+      "auto": "auto - Classifier + rule hybrid"
+    }
+  },
+  "multiAgent": {
+    "title": "Multi-Agent System",
+    "subtitle": "Coordinator Mode & Agent Communication",
+    "coordinator": {
+      "title": "Coordinator Mode",
+      "desc": "Feature flag: COORDINATOR_MODE",
+      "items": ["Spawn and manage multiple Worker agents", "Isolated context per agent", "Result aggregation", "TeamCreateTool, TeamDeleteTool, SendMessageTool"]
+    },
+    "communication": {
+      "title": "Agent Communication",
+      "desc": "Multiple channels for inter-agent coordination",
+      "items": ["Direct messaging via SendMessageTool", "Shared task queue via TaskCreateTool", "Memory sharing via memdir system"]
+    },
+    "concurrency": {
+      "title": "Concurrency Model",
+      "desc": "Safe parallel tool execution",
+      "items": ["isConcurrencySafe() flag per tool", "Parallel execution for safe tools", "Sequential fallback for state-mutating tools"]
+    },
+    "skills": {
+      "title": "Built-in Skills",
+      "desc": "17 pre-configured agent behaviors",
+      "items": ["batch", "loop", "verify", "debug", "simplify", "remember", "claudeApi", "scheduleRemoteAgents", "skillify", "stuck", "updateConfig", "claudeInChrome", "keybindings", "loremIpsum", "verifyContent"]
+    }
+  },
+  "footer": {
+    "tagline": "Inside Claude Code CLI",
+    "source": "Reconstructed from public source maps",
+    "version": "v2.1.88",
+    "disclaimer": "This is an educational resource documenting Claude Code's architecture. Not officially affiliated with Anthropic.",
+    "copyright": "Based on public source analysis"
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "nav": {
+    "logo": "Claude Code",
+    "decoded": "源码解读",
+    "architecture": "架构",
+    "tools": "工具",
+    "commands": "命令",
+    "services": "服务",
+    "security": "安全",
+    "multiAgent": "多智能体",
+    "github": "GitHub"
+  },
+  "lang": {
+    "en": "English",
+    "zh": "中文"
+  },
+  "hero": {
+    "mainTitle": "源码已解码",
+    "subtitle": "深入了解 @anthropic-ai/claude-code v2.1.88 的架构、工具和内部设计 — 由公开源码映射重构。",
+    "cta1": "探索架构",
+    "cta2": "查看工具参考"
+  },
+  "stats": {
+    "files": "TypeScript 文件",
+    "tools": "工具",
+    "commands": "命令",
+    "lines": "代码行数",
+    "services": "服务模块",
+    "skills": "内置技能"
+  },
+  "features": {
+    "toolSystem": {
+      "title": "工具系统",
+      "description": "39 个专用工具，从 BashTool 到 AgentTool，各有自己的权限模型"
+    },
+    "security": {
+      "title": "安全模型",
+      "description": "三层权限系统：工具级规则、文件级隔离、沙箱模式"
+    },
+    "multiAgent": {
+      "title": "多智能体",
+      "description": "协调器模式，支持智能体群、团队管理和消息传递"
+    },
+    "mcp": {
+      "title": "MCP 协议",
+      "description": "全面的模型上下文协议支持：Stdio、SSE、HTTP、WebSocket 传输"
+    },
+    "bridge": {
+      "title": "IDE 桥接",
+      "description": "为 VS Code 和 JetBrains 扩展提供双向通信"
+    },
+    "performance": {
+      "title": "性能优化",
+      "description": "并行 Keychain 预取、特性标志死代码消除、懒加载"
+    }
+  },
+  "architecture": {
+    "title": "架构",
+    "subtitle": "系统设计和核心内部",
+    "layers": {
+      "title": "四层架构",
+      "entry": "入口层",
+      "entryDesc": "CLI 解析、引导、环境初始化",
+      "query": "查询引擎",
+      "queryDesc": "LLM 编排、流式处理、工具循环",
+      "tool": "工具和服务层",
+      "toolDesc": "39 个工具 + 36 个服务模块",
+      "ui": "UI 层",
+      "uiDesc": "React/Ink 终端 UI，111 个组件"
+    },
+    "bootstrap": {
+      "title": "启动流程",
+      "step1": "main.tsx 入口",
+      "step2": "并行：MDM 预取 + Keychain 预取",
+      "step3": "解析 CLI 参数（Commander.js）",
+      "step4": "加载配置、OAuth、策略限制",
+      "step5": "初始化 MCP 连接",
+      "step6": "启动 React/Ink UI + QueryEngine"
+    },
+    "keyFiles": {
+      "title": "按大小排序的关键文件",
+      "main": "CLI 入口 + React 引导",
+      "query": "查询管道",
+      "engine": "LLM 编排",
+      "tool": "工具框架基类",
+      "commands": "命令注册表"
+    }
+  },
+  "tools": {
+    "title": "工具参考",
+    "subtitle": "39 个专用工具",
+    "fileOps": "文件操作",
+    "shell": "Shell 和执行",
+    "search": "搜索和发现",
+    "web": "网络和外部",
+    "mcp": "MCP 和 LSP",
+    "agent": "智能体和工作流",
+    "tools": {
+      "fileRead": {
+        "title": "FileReadTool",
+        "desc": "读取文件、图像、PDF、Jupyter notebook"
+      },
+      "fileWrite": {
+        "title": "FileWriteTool",
+        "desc": "创建或覆写文件"
+      },
+      "fileEdit": {
+        "title": "FileEditTool",
+        "desc": "原位字符串替换编辑"
+      },
+      "glob": {
+        "title": "GlobTool",
+        "desc": "基于模式的文件匹配"
+      },
+      "notebookEdit": {
+        "title": "NotebookEditTool",
+        "desc": "编辑 Jupyter notebook 单元"
+      },
+      "bash": {
+        "title": "BashTool",
+        "desc": "执行 bash 命令，具有 AST 安全分析"
+      },
+      "powerShell": {
+        "title": "PowerShellTool",
+        "desc": "Windows PowerShell 执行"
+      },
+      "repl": {
+        "title": "REPLTool",
+        "desc": "交互式 REPL 会话"
+      },
+      "sleep": {
+        "title": "SleepTool",
+        "desc": "受控延迟"
+      },
+      "grep": {
+        "title": "GrepTool",
+        "desc": "Ripgrep 驱动的内容搜索"
+      },
+      "webSearch": {
+        "title": "WebSearchTool",
+        "desc": "网络搜索集成"
+      },
+      "webFetch": {
+        "title": "WebFetchTool",
+        "desc": "获取和解析网络内容"
+      },
+      "toolSearch": {
+        "title": "ToolSearchTool",
+        "desc": "延迟工具模式查询"
+      },
+      "mcp": {
+        "title": "MCPTool",
+        "desc": "调用 MCP 服务器工具"
+      },
+      "mcpAuth": {
+        "title": "McpAuthTool",
+        "desc": "MCP OAuth 认证"
+      },
+      "listMcp": {
+        "title": "ListMcpResourcesTool",
+        "desc": "列出 MCP 资源"
+      },
+      "readMcp": {
+        "title": "ReadMcpResourceTool",
+        "desc": "读取 MCP 资源内容"
+      },
+      "lsp": {
+        "title": "LSPTool",
+        "desc": "语言服务器协议集成"
+      },
+      "agent": {
+        "title": "AgentTool",
+        "desc": "生成子智能体"
+      },
+      "sendMessage": {
+        "title": "SendMessageTool",
+        "desc": "直接智能体间消息传递"
+      },
+      "teamCreate": {
+        "title": "TeamCreateTool",
+        "desc": "创建智能体团队"
+      },
+      "teamDelete": {
+        "title": "TeamDeleteTool",
+        "desc": "删除智能体团队"
+      },
+      "taskCreate": {
+        "title": "TaskCreateTool",
+        "desc": "在任务生命周期中创建任务"
+      },
+      "taskUpdate": {
+        "title": "TaskUpdateTool",
+        "desc": "更新任务状态"
+      },
+      "taskGet": {
+        "title": "TaskGetTool",
+        "desc": "检索任务详情"
+      },
+      "taskList": {
+        "title": "TaskListTool",
+        "desc": "列出所有任务"
+      },
+      "taskOutput": {
+        "title": "TaskOutputTool",
+        "desc": "获取任务输出"
+      },
+      "taskStop": {
+        "title": "TaskStopTool",
+        "desc": "停止任务执行"
+      },
+      "planMode": {
+        "title": "EnterPlanModeTool",
+        "desc": "进入 AI 规划模式"
+      },
+      "exitPlanMode": {
+        "title": "ExitPlanModeTool",
+        "desc": "退出 AI 规划模式"
+      },
+      "worktree": {
+        "title": "EnterWorktreeTool",
+        "desc": "进入 git worktree 隔离"
+      },
+      "exitWorktree": {
+        "title": "ExitWorktreeTool",
+        "desc": "退出 git worktree"
+      },
+      "remoteTrigger": {
+        "title": "RemoteTriggerTool",
+        "desc": "调度和远程触发"
+      },
+      "cron": {
+        "title": "ScheduleCronTool",
+        "desc": "调度 cron 作业"
+      },
+      "skill": {
+        "title": "SkillTool",
+        "desc": "执行技能"
+      },
+      "syntheticOutput": {
+        "title": "SyntheticOutputTool",
+        "desc": "生成结构化输出"
+      },
+      "askQuestion": {
+        "title": "AskUserQuestionTool",
+        "desc": "交互式用户提示"
+      },
+      "brief": {
+        "title": "BriefTool",
+        "desc": "生成简短摘要"
+      },
+      "todo": {
+        "title": "TodoWriteTool",
+        "desc": "管理待办事项清单"
+      },
+      "config": {
+        "title": "ConfigTool",
+        "desc": "运行时配置"
+      }
+    }
+  },
+  "commands": {
+    "title": "命令参考",
+    "subtitle": "101 个 CLI 命令",
+    "categories": {
+      "git": "Git 和代码审查",
+      "config": "配置",
+      "auth": "认证",
+      "diagnostics": "诊断",
+      "agent": "智能体和任务",
+      "mcp": "MCP 和技能",
+      "ide": "IDE 和界面",
+      "utils": "工具"
+    },
+    "commands": {
+      "commit": "创建 git 提交",
+      "review": "代码审查",
+      "branch": "管理分支",
+      "diff": "显示差异",
+      "autofixPr": "自动修复 pull request",
+      "commitPushPr": "提交、推送并创建 PR",
+      "prComments": "查看 PR 评论",
+      "installGithub": "安装 GitHub 应用",
+      "bughunter": "在代码中查找 bug",
+      "config": "配置设置",
+      "env": "管理环境",
+      "model": "选择模型",
+      "outputStyle": "设置输出样式",
+      "theme": "更改主题",
+      "color": "配置颜色",
+      "keybindings": "设置键盘绑定",
+      "permissions": "管理权限",
+      "privacy": "隐私设置",
+      "login": "登录到 Claude",
+      "logout": "登出",
+      "oauthRefresh": "刷新 OAuth 令牌",
+      "installSlack": "安装 Slack 应用",
+      "install": "安装插件",
+      "doctor": "运行诊断",
+      "debugTool": "调试工具调用",
+      "heapdump": "生成堆转储",
+      "perfIssue": "分析性能",
+      "stats": "显示统计信息",
+      "cost": "显示 API 成本",
+      "usage": "显示使用情况",
+      "extraUsage": "显示额外使用情况",
+      "agents": "列出智能体",
+      "tasks": "管理任务",
+      "fork": "分叉智能体",
+      "resume": "恢复会话",
+      "session": "管理会话",
+      "summary": "会话摘要",
+      "backfill": "回填会话",
+      "mcp": "MCP 管理",
+      "skills": "列出技能",
+      "plugin": "插件管理",
+      "reloadPlugins": "重新加载插件",
+      "hooks": "管理钩子",
+      "advisor": "获取建议",
+      "ide": "IDE 配置",
+      "bridge": "IDE 桥接",
+      "desktop": "桌面应用",
+      "mobile": "移动界面",
+      "voice": "语音输入",
+      "vim": "Vim 模式",
+      "statusline": "状态行",
+      "terminalSetup": "终端设置",
+      "compact": "压缩上下文",
+      "plan": "规划模式",
+      "memory": "内存管理",
+      "context": "上下文信息",
+      "clear": "清除屏幕",
+      "copy": "复制到剪贴板",
+      "export": "导出会话",
+      "files": "列出文件",
+      "help": "显示帮助",
+      "version": "显示版本",
+      "upgrade": "升级 CLI",
+      "fast": "快速模式",
+      "feedback": "发送反馈",
+      "issue": "报告问题",
+      "status": "检查状态",
+      "share": "共享会话",
+      "rename": "重命名项目",
+      "rewind": "回退历史",
+      "tag": "标记项目",
+      "teleport": "传送上下文",
+      "releaseNotes": "发行说明",
+      "sandboxToggle": "切换沙箱",
+      "mockLimits": "模拟限制",
+      "resetLimits": "重置限制",
+      "rateLimitOptions": "速率限制选项",
+      "onboarding": "入门",
+      "init": "初始化",
+      "goodClaude": "Good Claude 模式",
+      "stickers": "贴纸",
+      "btw": "顺便说一下",
+      "effort": "工作量追踪",
+      "ctxViz": "上下文可视化器",
+      "antTrace": "蚂蚁追踪",
+      "chrome": "Chrome 集成",
+      "securityReview": "安全审查",
+      "ultraplan": "超级规划",
+      "thinkback": "回顾",
+      "thinkbackPlay": "播放回顾",
+      "insights": "获取洞察",
+      "passes": "分析通过",
+      "addDir": "添加目录",
+      "remoteEnv": "远程环境",
+      "remoteSetup": "远程设置",
+      "breakCache": "破坏缓存",
+      "exit": "退出"
+    }
+  },
+  "services": {
+    "title": "服务",
+    "subtitle": "36 个服务模块",
+    "api": {
+      "title": "API 服务",
+      "path": "services/api/",
+      "desc": "Anthropic Files API 集成",
+      "items": ["bootstrap.ts: 并行预取", "filesApi.ts: 文件 API", "referral.ts: 推荐系统"]
+    },
+    "mcp": {
+      "title": "MCP 服务",
+      "path": "services/mcp/",
+      "desc": "具有多种传输的模型上下文协议",
+      "items": ["传输：Stdio、SSE、HTTP、WebSocket、进程内", "配置范围：local、user、project、enterprise", "每服务器 OAuth、XAA 认证、资源管理"]
+    },
+    "analytics": {
+      "title": "分析服务",
+      "path": "services/analytics/",
+      "desc": "GrowthBook A/B 测试和遥测",
+      "items": ["GrowthBook 集成", "事件追踪", "隐私感知数据收集"]
+    },
+    "oauth": {
+      "title": "OAuth 服务",
+      "path": "services/oauth/",
+      "desc": "OAuth 2.0 和令牌管理",
+      "items": ["OAuth 2.0 流程", "JWT 令牌管理", "macOS Keychain 集成", "API 密钥认证"]
+    },
+    "lsp": {
+      "title": "LSP 服务",
+      "path": "services/lsp/",
+      "desc": "语言服务器协议管理器",
+      "items": ["语言服务器协议", "诊断追踪", "文件更新通知"]
+    },
+    "compact": {
+      "title": "压缩服务",
+      "path": "services/compact/",
+      "desc": "上下文压缩和总结",
+      "items": ["上下文窗口压缩", "消息总结", "反应式压缩触发"]
+    }
+  },
+  "security": {
+    "title": "安全模型",
+    "subtitle": "三层权限架构",
+    "layer1": {
+      "title": "第 1 层：工具级规则引擎",
+      "desc": "具有 AST 命令分析的 BashTool",
+      "items": ["4 种规则类型：始终允许、始终拒绝、始终询问、默认", "通配符模式匹配：Bash(git add:*)", "AST 分析：分类读取 vs 写入 vs 破坏性", "约 500KB 的权限逻辑"]
+    },
+    "layer2": {
+      "title": "第 2 层：文件级隔离",
+      "desc": "工作目录和路径控制",
+      "items": ["工作目录边界", "通过配置的额外目录", "路径验证和遍历防护"]
+    },
+    "layer3": {
+      "title": "第 3 层：沙箱模式",
+      "desc": "进程和网络隔离",
+      "items": ["便签纸隔离", "网络限制选项", "macOS 沙箱配置文件"]
+    },
+    "bashFiles": {
+      "title": "Bash 安全文件",
+      "files": {
+        "bashTool": "核心执行 (160KB)",
+        "bashSecurity": "安全验证 (102KB)",
+        "bashPermissions": "权限规则 (98KB)",
+        "readOnlyValidation": "只读模式 (68KB)",
+        "sedValidation": "Sed 编辑器验证 (21KB)",
+        "pathValidation": "路径遍历防护 (43KB)"
+      }
+    },
+    "modes": {
+      "title": "权限模式",
+      "default": "default - 交互式用户提示",
+      "bypass": "bypass - 自动允许（信任模式）",
+      "sandbox": "sandbox - 沙箱隔离",
+      "auto": "auto - 分类器 + 规则混合"
+    }
+  },
+  "multiAgent": {
+    "title": "多智能体系统",
+    "subtitle": "协调器模式和智能体通信",
+    "coordinator": {
+      "title": "协调器模式",
+      "desc": "特性标志：COORDINATOR_MODE",
+      "items": ["生成和管理多个工作智能体", "每个智能体隔离上下文", "结果聚合", "TeamCreateTool、TeamDeleteTool、SendMessageTool"]
+    },
+    "communication": {
+      "title": "智能体通信",
+      "desc": "智能体间协调的多种通道",
+      "items": ["通过 SendMessageTool 直接消息传递", "通过 TaskCreateTool 共享任务队列", "通过 memdir 系统内存共享"]
+    },
+    "concurrency": {
+      "title": "并发模型",
+      "desc": "安全的并行工具执行",
+      "items": ["每个工具的 isConcurrencySafe() 标志", "安全工具的并行执行", "状态改变工具的顺序回退"]
+    },
+    "skills": {
+      "title": "内置技能",
+      "desc": "17 个预配置的智能体行为",
+      "items": ["batch", "loop", "verify", "debug", "simplify", "remember", "claudeApi", "scheduleRemoteAgents", "skillify", "stuck", "updateConfig", "claudeInChrome", "keybindings", "loremIpsum", "verifyContent"]
+    }
+  },
+  "footer": {
+    "tagline": "Claude Code CLI 内部探秘",
+    "source": "由公开源码映射重构",
+    "version": "v2.1.88",
+    "disclaimer": "这是一个关于 Claude Code 架构的教育资源。不隶属于 Anthropic。",
+    "copyright": "基于公开源码分析"
+  }
+}
